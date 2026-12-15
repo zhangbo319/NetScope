@@ -6,7 +6,7 @@ title: YuanBao NetScope Privacy Policy
 
 [简体中文](#zh-hans) · [繁體中文](#zh-hant) · [English](#en) · [日本語](#ja) · [한국어](#ko)
 
-Effective date: 2026-12-15
+Effective date: 2026-12-16
 
 ---
 
@@ -30,7 +30,7 @@ Effective date: 2026-12-15
 | HTTP 连通性与出口观测 | Cloudflare（`www.cloudflare.com`、`1.1.1.1`、`2606:4700:4700::1111`、`2606:4700:4700::1001`）、Apple（`captive.apple.com`）、百度（`www.baidu.com`） | 标准 HTTPS 请求 |
 | 多源 DNS 解析比对（Pro） | 阿里云公共 DNS（`223.5.5.5`）、腾讯 DNSPod（`1.12.12.12`）、Cloudflare（`1.1.1.1`）、Quad9（`9.9.9.9`） | 要解析的域名：默认 `www.apple.com`，以及你在工具箱中输入的域名 |
 | UDP 反射地址检测（Pro） | Cloudflare（`stun.cloudflare.com`）、Google（`stun.l.google.com`） | 标准 STUN 绑定请求 |
-| macOS 菜单栏延迟检测、连续采样（Pro） | Apple（`captive.apple.com:443`） | 仅建立 TCP 连接以测量延迟 |
+| macOS 菜单栏延迟检测、连续采样（Pro） | Apple（`captive.apple.com:443`）；菜单栏检测失败时再连接 Cloudflare（`www.cloudflare.com:443`）确认 | 仅建立 TCP 连接以测量延迟 |
 | 自定义检测端点（Pro） | 你自行添加的地址 | 标准 HTTPS 或 STUN 请求 |
 
 请注意：在工具箱中输入的域名会发送给上表中的公共 DNS 服务。请勿输入不希望被外部服务看到的内部域名。
@@ -69,7 +69,7 @@ Effective date: 2026-12-15
 | HTTP 連通性與出口觀測 | Cloudflare（`www.cloudflare.com`、`1.1.1.1`、`2606:4700:4700::1111`、`2606:4700:4700::1001`）、Apple（`captive.apple.com`）、百度（`www.baidu.com`） | 標準 HTTPS 請求 |
 | 多來源 DNS 解析比對（Pro） | 阿里雲公共 DNS（`223.5.5.5`）、騰訊 DNSPod（`1.12.12.12`）、Cloudflare（`1.1.1.1`）、Quad9（`9.9.9.9`） | 要解析的網域：預設 `www.apple.com`，以及你在工具箱中輸入的網域 |
 | UDP 反射位址檢測（Pro） | Cloudflare（`stun.cloudflare.com`）、Google（`stun.l.google.com`） | 標準 STUN 繫結請求 |
-| macOS 選單列延遲檢測、連續取樣（Pro） | Apple（`captive.apple.com:443`） | 僅建立 TCP 連線以量測延遲 |
+| macOS 選單列延遲檢測、連續取樣（Pro） | Apple（`captive.apple.com:443`）；選單列檢測失敗時再連線 Cloudflare（`www.cloudflare.com:443`）確認 | 僅建立 TCP 連線以量測延遲 |
 | 自訂檢測端點（Pro） | 你自行新增的位址 | 標準 HTTPS 或 STUN 請求 |
 
 請注意：在工具箱中輸入的網域會傳送給上表中的公共 DNS 服務。請勿輸入不希望被外部服務看到的內部網域。
@@ -108,7 +108,7 @@ When you run a check, the app sends standard network requests directly to the pu
 | HTTP connectivity and exit observation | Cloudflare (`www.cloudflare.com`, `1.1.1.1`, `2606:4700:4700::1111`, `2606:4700:4700::1001`), Apple (`captive.apple.com`), Baidu (`www.baidu.com`) | Standard HTTPS requests |
 | Multi-source DNS comparison (Pro) | Alibaba Cloud Public DNS (`223.5.5.5`), Tencent DNSPod (`1.12.12.12`), Cloudflare (`1.1.1.1`), Quad9 (`9.9.9.9`) | The domain being resolved: `www.apple.com` by default, plus any domain you enter in the Toolbox |
 | UDP reflexive address check (Pro) | Cloudflare (`stun.cloudflare.com`), Google (`stun.l.google.com`) | Standard STUN binding requests |
-| macOS menu bar latency check, continuous sampling (Pro) | Apple (`captive.apple.com:443`) | A TCP connection only, to measure latency |
+| macOS menu bar latency check, continuous sampling (Pro) | Apple (`captive.apple.com:443`); if the menu bar check fails, Cloudflare (`www.cloudflare.com:443`) to confirm | A TCP connection only, to measure latency |
 | Custom endpoints (Pro) | Addresses you add yourself | Standard HTTPS or STUN requests |
 
 Note: domains you enter in the Toolbox are sent to the public DNS services listed above. Do not enter internal domain names that you do not want external services to see.
@@ -147,7 +147,7 @@ Local port checks connect only to the loopback address `127.0.0.1` and never rea
 | HTTP 接続性と出口の観測 | Cloudflare（`www.cloudflare.com`、`1.1.1.1`、`2606:4700:4700::1111`、`2606:4700:4700::1001`）、Apple（`captive.apple.com`）、Baidu（`www.baidu.com`） | 標準的な HTTPS リクエスト |
 | 複数ソースの DNS 解決比較（Pro） | Alibaba Cloud Public DNS（`223.5.5.5`）、Tencent DNSPod（`1.12.12.12`）、Cloudflare（`1.1.1.1`）、Quad9（`9.9.9.9`） | 解決するドメイン名：既定は `www.apple.com`、およびツールボックスで入力したドメイン |
 | UDP 反射アドレス検査（Pro） | Cloudflare（`stun.cloudflare.com`）、Google（`stun.l.google.com`） | 標準的な STUN バインディングリクエスト |
-| macOS メニューバーの遅延検査、連続サンプリング（Pro） | Apple（`captive.apple.com:443`） | 遅延測定のための TCP 接続のみ |
+| macOS メニューバーの遅延検査、連続サンプリング（Pro） | Apple（`captive.apple.com:443`）。メニューバーの検査に失敗した場合は確認のため Cloudflare（`www.cloudflare.com:443`） | 遅延測定のための TCP 接続のみ |
 | カスタム検査エンドポイント（Pro） | あなたが追加したアドレス | 標準的な HTTPS または STUN リクエスト |
 
 ご注意：ツールボックスで入力したドメインは、上表の公開 DNS サービスに送信されます。外部サービスに知られたくない社内ドメインなどは入力しないでください。
@@ -186,7 +186,7 @@ Local port checks connect only to the loopback address `127.0.0.1` and never rea
 | HTTP 연결성 및 출구 관측 | Cloudflare(`www.cloudflare.com`, `1.1.1.1`, `2606:4700:4700::1111`, `2606:4700:4700::1001`), Apple(`captive.apple.com`), Baidu(`www.baidu.com`) | 표준 HTTPS 요청 |
 | 다중 소스 DNS 비교(Pro) | Alibaba Cloud Public DNS(`223.5.5.5`), Tencent DNSPod(`1.12.12.12`), Cloudflare(`1.1.1.1`), Quad9(`9.9.9.9`) | 조회할 도메인: 기본값 `www.apple.com` 및 도구 상자에서 입력한 도메인 |
 | UDP 반사 주소 검사(Pro) | Cloudflare(`stun.cloudflare.com`), Google(`stun.l.google.com`) | 표준 STUN 바인딩 요청 |
-| macOS 메뉴 막대 지연 검사, 연속 샘플링(Pro) | Apple(`captive.apple.com:443`) | 지연 측정을 위한 TCP 연결만 |
+| macOS 메뉴 막대 지연 검사, 연속 샘플링(Pro) | Apple(`captive.apple.com:443`). 메뉴 막대 검사가 실패하면 확인을 위해 Cloudflare(`www.cloudflare.com:443`) | 지연 측정을 위한 TCP 연결만 |
 | 사용자 지정 검사 엔드포인트(Pro) | 사용자가 직접 추가한 주소 | 표준 HTTPS 또는 STUN 요청 |
 
 참고: 도구 상자에서 입력한 도메인은 위 표의 공개 DNS 서비스로 전송됩니다. 외부 서비스에 노출되기를 원하지 않는 내부 도메인은 입력하지 마십시오.
