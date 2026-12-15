@@ -30,12 +30,14 @@ Effective date: 2026-12-16
 | HTTP 连通性与出口观测 | Cloudflare（`www.cloudflare.com`、`1.1.1.1`、`2606:4700:4700::1111`、`2606:4700:4700::1001`）、Apple（`captive.apple.com`）、百度（`www.baidu.com`） | 标准 HTTPS 请求 |
 | 多源 DNS 解析比对（Pro） | 阿里云公共 DNS（`223.5.5.5`）、腾讯 DNSPod（`1.12.12.12`）、Cloudflare（`1.1.1.1`）、Quad9（`9.9.9.9`） | 要解析的域名：默认 `www.apple.com`，以及你在工具箱中输入的域名 |
 | UDP 反射地址检测（Pro） | Cloudflare（`stun.cloudflare.com`）、Google（`stun.l.google.com`） | 标准 STUN 绑定请求 |
-| macOS 菜单栏延迟检测、连续采样（Pro） | Apple（`captive.apple.com:443`）；菜单栏检测失败时再连接 Cloudflare（`www.cloudflare.com:443`）确认 | 仅建立 TCP 连接以测量延迟 |
+| macOS 菜单栏延迟检测（所有版本在应用启动、系统唤醒和手动刷新时各检测一次；Pro 可开启定时心跳）、连续采样（Pro） | Apple（`captive.apple.com:443`）；菜单栏检测失败时再连接 Cloudflare（`www.cloudflare.com:443`）确认 | 仅建立 TCP 连接以测量延迟 |
 | 自定义检测端点（Pro） | 你自行添加的地址 | 标准 HTTPS 或 STUN 请求 |
 
 请注意：在工具箱中输入的域名会发送给上表中的公共 DNS 服务。请勿输入不希望被外部服务看到的内部域名。
 
-本地端口检测只连接本机回环地址 `127.0.0.1`，不会访问局域网中的其他设备。
+本地端口检测只连接本机回环地址（`127.0.0.1`、`::1`、`localhost`），不会访问局域网中的其他设备。
+
+需要网页认证时，只有在你点击“打开登录页”后，才会用浏览器打开 `http://captive.apple.com`，由当前网络跳转到它的登录页面。
 
 **购买**：Pro 终身版通过 Apple App Store 购买，付款由 Apple 处理，我们无法获得你的付款信息。本应用只在本机通过 StoreKit 校验购买凭证。
 
@@ -69,12 +71,14 @@ Effective date: 2026-12-16
 | HTTP 連通性與出口觀測 | Cloudflare（`www.cloudflare.com`、`1.1.1.1`、`2606:4700:4700::1111`、`2606:4700:4700::1001`）、Apple（`captive.apple.com`）、百度（`www.baidu.com`） | 標準 HTTPS 請求 |
 | 多來源 DNS 解析比對（Pro） | 阿里雲公共 DNS（`223.5.5.5`）、騰訊 DNSPod（`1.12.12.12`）、Cloudflare（`1.1.1.1`）、Quad9（`9.9.9.9`） | 要解析的網域：預設 `www.apple.com`，以及你在工具箱中輸入的網域 |
 | UDP 反射位址檢測（Pro） | Cloudflare（`stun.cloudflare.com`）、Google（`stun.l.google.com`） | 標準 STUN 繫結請求 |
-| macOS 選單列延遲檢測、連續取樣（Pro） | Apple（`captive.apple.com:443`）；選單列檢測失敗時再連線 Cloudflare（`www.cloudflare.com:443`）確認 | 僅建立 TCP 連線以量測延遲 |
+| macOS 選單列延遲檢測（所有版本在應用程式啟動、系統喚醒與手動重新整理時各檢測一次；Pro 可開啟定時心跳）、連續取樣（Pro） | Apple（`captive.apple.com:443`）；選單列檢測失敗時再連線 Cloudflare（`www.cloudflare.com:443`）確認 | 僅建立 TCP 連線以量測延遲 |
 | 自訂檢測端點（Pro） | 你自行新增的位址 | 標準 HTTPS 或 STUN 請求 |
 
 請注意：在工具箱中輸入的網域會傳送給上表中的公共 DNS 服務。請勿輸入不希望被外部服務看到的內部網域。
 
-本機連接埠檢測只連線本機迴路位址 `127.0.0.1`，不會存取區域網路中的其他裝置。
+本機連接埠檢測只連線本機迴路位址（`127.0.0.1`、`::1`、`localhost`），不會存取區域網路中的其他裝置。
+
+需要網頁認證時，只有在你點選「開啟登入頁」後，才會用瀏覽器開啟 `http://captive.apple.com`，由目前網路導向它的登入頁面。
 
 **購買**：Pro 終身版透過 Apple App Store 購買，付款由 Apple 處理，我們無法取得你的付款資訊。本應用僅在本機透過 StoreKit 驗證購買憑證。
 
@@ -108,12 +112,14 @@ When you run a check, the app sends standard network requests directly to the pu
 | HTTP connectivity and exit observation | Cloudflare (`www.cloudflare.com`, `1.1.1.1`, `2606:4700:4700::1111`, `2606:4700:4700::1001`), Apple (`captive.apple.com`), Baidu (`www.baidu.com`) | Standard HTTPS requests |
 | Multi-source DNS comparison (Pro) | Alibaba Cloud Public DNS (`223.5.5.5`), Tencent DNSPod (`1.12.12.12`), Cloudflare (`1.1.1.1`), Quad9 (`9.9.9.9`) | The domain being resolved: `www.apple.com` by default, plus any domain you enter in the Toolbox |
 | UDP reflexive address check (Pro) | Cloudflare (`stun.cloudflare.com`), Google (`stun.l.google.com`) | Standard STUN binding requests |
-| macOS menu bar latency check, continuous sampling (Pro) | Apple (`captive.apple.com:443`); if the menu bar check fails, Cloudflare (`www.cloudflare.com:443`) to confirm | A TCP connection only, to measure latency |
+| macOS menu bar latency check (every edition checks once at launch, on wake and on manual refresh; Pro can turn on a periodic heartbeat), continuous sampling (Pro) | Apple (`captive.apple.com:443`); if the menu bar check fails, Cloudflare (`www.cloudflare.com:443`) to confirm | A TCP connection only, to measure latency |
 | Custom endpoints (Pro) | Addresses you add yourself | Standard HTTPS or STUN requests |
 
 Note: domains you enter in the Toolbox are sent to the public DNS services listed above. Do not enter internal domain names that you do not want external services to see.
 
-Local port checks connect only to the loopback address `127.0.0.1` and never reach other devices on your local network.
+Local port checks connect only to loopback addresses (`127.0.0.1`, `::1`, `localhost`) and never reach other devices on your local network.
+
+When a network requires sign-in, `http://captive.apple.com` opens in your browser only after you tap "Open Sign-in Page", and the network then redirects it to its own sign-in page.
 
 **Purchases**: NetScope Pro (Lifetime) is purchased through the Apple App Store. Payment is handled by Apple, and we never receive your payment information. The app verifies purchases locally with StoreKit.
 
@@ -147,12 +153,14 @@ Local port checks connect only to the loopback address `127.0.0.1` and never rea
 | HTTP 接続性と出口の観測 | Cloudflare（`www.cloudflare.com`、`1.1.1.1`、`2606:4700:4700::1111`、`2606:4700:4700::1001`）、Apple（`captive.apple.com`）、Baidu（`www.baidu.com`） | 標準的な HTTPS リクエスト |
 | 複数ソースの DNS 解決比較（Pro） | Alibaba Cloud Public DNS（`223.5.5.5`）、Tencent DNSPod（`1.12.12.12`）、Cloudflare（`1.1.1.1`）、Quad9（`9.9.9.9`） | 解決するドメイン名：既定は `www.apple.com`、およびツールボックスで入力したドメイン |
 | UDP 反射アドレス検査（Pro） | Cloudflare（`stun.cloudflare.com`）、Google（`stun.l.google.com`） | 標準的な STUN バインディングリクエスト |
-| macOS メニューバーの遅延検査、連続サンプリング（Pro） | Apple（`captive.apple.com:443`）。メニューバーの検査に失敗した場合は確認のため Cloudflare（`www.cloudflare.com:443`） | 遅延測定のための TCP 接続のみ |
+| macOS メニューバーの遅延検査（全エディションで起動時、スリープ解除時、手動更新時に 1 回ずつ。Pro では定期ハートビートを有効にできます）、連続サンプリング（Pro） | Apple（`captive.apple.com:443`）。メニューバーの検査に失敗した場合は確認のため Cloudflare（`www.cloudflare.com:443`） | 遅延測定のための TCP 接続のみ |
 | カスタム検査エンドポイント（Pro） | あなたが追加したアドレス | 標準的な HTTPS または STUN リクエスト |
 
 ご注意：ツールボックスで入力したドメインは、上表の公開 DNS サービスに送信されます。外部サービスに知られたくない社内ドメインなどは入力しないでください。
 
-ローカルポート検査はループバックアドレス `127.0.0.1` にのみ接続し、ローカルネットワーク上の他のデバイスにはアクセスしません。
+ローカルポート検査はループバックアドレス（`127.0.0.1`、`::1`、`localhost`）にのみ接続し、ローカルネットワーク上の他のデバイスにはアクセスしません。
+
+Web 認証が必要なネットワークでは、「ログインページを開く」をタップしたときにだけブラウザで `http://captive.apple.com` を開き、ネットワークがそのログインページへ転送します。
 
 **購入**：Pro 買い切り版は Apple App Store を通じて購入され、支払いは Apple が処理します。当方が支払い情報を受け取ることはありません。本アプリは StoreKit により購入をデバイス上で検証します。
 
@@ -186,12 +194,14 @@ Local port checks connect only to the loopback address `127.0.0.1` and never rea
 | HTTP 연결성 및 출구 관측 | Cloudflare(`www.cloudflare.com`, `1.1.1.1`, `2606:4700:4700::1111`, `2606:4700:4700::1001`), Apple(`captive.apple.com`), Baidu(`www.baidu.com`) | 표준 HTTPS 요청 |
 | 다중 소스 DNS 비교(Pro) | Alibaba Cloud Public DNS(`223.5.5.5`), Tencent DNSPod(`1.12.12.12`), Cloudflare(`1.1.1.1`), Quad9(`9.9.9.9`) | 조회할 도메인: 기본값 `www.apple.com` 및 도구 상자에서 입력한 도메인 |
 | UDP 반사 주소 검사(Pro) | Cloudflare(`stun.cloudflare.com`), Google(`stun.l.google.com`) | 표준 STUN 바인딩 요청 |
-| macOS 메뉴 막대 지연 검사, 연속 샘플링(Pro) | Apple(`captive.apple.com:443`). 메뉴 막대 검사가 실패하면 확인을 위해 Cloudflare(`www.cloudflare.com:443`) | 지연 측정을 위한 TCP 연결만 |
+| macOS 메뉴 막대 지연 검사(모든 버전에서 앱 시작, 잠자기 해제, 수동 새로 고침 시 한 번씩 검사. Pro는 주기적 하트비트를 켤 수 있음), 연속 샘플링(Pro) | Apple(`captive.apple.com:443`). 메뉴 막대 검사가 실패하면 확인을 위해 Cloudflare(`www.cloudflare.com:443`) | 지연 측정을 위한 TCP 연결만 |
 | 사용자 지정 검사 엔드포인트(Pro) | 사용자가 직접 추가한 주소 | 표준 HTTPS 또는 STUN 요청 |
 
 참고: 도구 상자에서 입력한 도메인은 위 표의 공개 DNS 서비스로 전송됩니다. 외부 서비스에 노출되기를 원하지 않는 내부 도메인은 입력하지 마십시오.
 
-로컬 포트 검사는 루프백 주소 `127.0.0.1`에만 연결하며, 로컬 네트워크의 다른 기기에는 접근하지 않습니다.
+로컬 포트 검사는 루프백 주소(`127.0.0.1`, `::1`, `localhost`)에만 연결하며, 로컬 네트워크의 다른 기기에는 접근하지 않습니다.
+
+웹 인증이 필요한 네트워크에서는 "로그인 페이지 열기"를 눌렀을 때만 브라우저에서 `http://captive.apple.com`을 열고, 네트워크가 해당 로그인 페이지로 연결합니다.
 
 **구매**: Pro 평생 이용권은 Apple App Store를 통해 구매하며, 결제는 Apple이 처리합니다. 당사는 결제 정보를 받지 않습니다. 본 앱은 StoreKit으로 기기에서 구매를 확인합니다.
 
